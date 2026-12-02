@@ -1,0 +1,93 @@
+{
+  "judul": "Sistem Peringatan Dini Lonjakan Harga Pangan Asia Tenggara",
+  "sumber_data": "WFP Global Food Prices (HDX)",
+  "periode_test": "2025-09 s.d. 2026-02",
+  "model_klasifikasi": "ensemble: LogReg, RandomForest, HGB, XGB (tuning: Optuna (TPE), kalibrasi Platt)",
+  "model_regresi": "ensemble HGB + RF + Ridge + XGB (tuning: default (sebelum tuning))",
+  "base_rate_test": 0.0989943156974202,
+  "metrik_klasifikasi": {
+    "accuracy": 0.8430695233930914,
+    "precision": 0.29419074246660454,
+    "recall": 0.41828621908127206,
+    "F1": 0.3454313332117454,
+    "FPR": 0.110259147821023,
+    "ROC_AUC": 0.7881847961707267,
+    "PR_AUC": 0.3037544633283271,
+    "brier": 0.0808522942791075
+  },
+  "metrik_regresi": {
+    "RMSE": 0.11631893212829067,
+    "MAE": 0.0668262625195414,
+    "skill_vs_persistence_%": 4.953186631962847,
+    "arah_benar_%": 54.78644223061949
+  },
+  "perkembangan_klasifikasi": [
+    {
+      "tahap": "Tahap 18: XGB (default)",
+      "precision": 0.2413,
+      "recall": 0.5614,
+      "F1": 0.3375,
+      "ROC_AUC": 0.7708,
+      "PR_AUC": 0.2806
+    },
+    {
+      "tahap": "Tahap 19: setelah optimasi",
+      "precision": 0.2779,
+      "recall": 0.4417,
+      "F1": 0.3411,
+      "ROC_AUC": 0.7867,
+      "PR_AUC": 0.3023
+    },
+    {
+      "tahap": "Tahap 24: final (ensemble: LogReg, RandomForest, HGB, XGB, tuning Optuna (TPE))",
+      "precision": 0.2942,
+      "recall": 0.4183,
+      "F1": 0.3454,
+      "ROC_AUC": 0.7882,
+      "PR_AUC": 0.3038
+    }
+  ],
+  "tabel_level_risiko": [
+    {
+      "level": "rendah (<10%)",
+      "n": 16398,
+      "prob_rata2": 0.0347,
+      "proporsi_lonjakan_aktual": 0.047,
+      "jumlah_lonjakan": 770,
+      "porsi_baris": 0.717,
+      "porsi_semua_lonjakan": 0.3401
+    },
+    {
+      "level": "sedang (10-30%)",
+      "n": 4647,
+      "prob_rata2": 0.1702,
+      "proporsi_lonjakan_aktual": 0.1874,
+      "jumlah_lonjakan": 871,
+      "porsi_baris": 0.2032,
+      "porsi_semua_lonjakan": 0.3847
+    },
+    {
+      "level": "tinggi (>=30%)",
+      "n": 1825,
+      "prob_rata2": 0.4851,
+      "proporsi_lonjakan_aktual": 0.3414,
+      "jumlah_lonjakan": 623,
+      "porsi_baris": 0.0798,
+      "porsi_semua_lonjakan": 0.2752
+    }
+  ],
+  "level_risiko": {
+    "batas": [
+      0,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "label": [
+      "rendah (<10%)",
+      "sedang (10-30%)",
+      "tinggi (>=30%)"
+    ]
+  },
+  "python": "3.13.18"
+}
